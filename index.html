@@ -178,7 +178,7 @@
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           </svg>
         </button>
-        <a id="navDownloadBtn" href="#direct-downloads" data-download-platform="auto" class="btn btn-primary">Download Free</a>
+        <a id="navDownloadBtn" href="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync/releases/download/v1.0.7/BGS-BILLING-GST-SOFTWARE-Setup-1.0.7.exe" data-direct-url="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync/releases/download/v1.0.7/BGS-BILLING-GST-SOFTWARE-Setup-1.0.7.exe" data-download-platform="auto" class="btn btn-primary">Download Free</a>
       </div>
     </div>
   </header>
@@ -199,17 +199,17 @@
         <strong>BGS-BILLING-GST-SOFTWARE</strong> delivers offline-first SQLite WAL accounting speed, complete Indian GST compliance (GSTR-1/2B/3B, E-Way Bill, E-Invoice), WhatsApp automation, LAN Multi-PC Sync, and AES-256 encrypted Google Drive backups—with zero subscriptions forever.
       </p>
       <div class="cta-row">
-        <a id="heroPrimaryDownload" href="#direct-downloads" data-download-platform="auto" class="btn btn-primary btn-lg">
-          <span id="heroDownloadLabel">Download BGS-BILLING-GST-SOFTWARE Free</span>
+        <a id="heroPrimaryDownload" href="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync/releases/download/v1.0.7/BGS-BILLING-GST-SOFTWARE-Setup-1.0.7.exe" data-direct-url="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync/releases/download/v1.0.7/BGS-BILLING-GST-SOFTWARE-Setup-1.0.7.exe" data-download-platform="auto" class="btn btn-primary btn-lg">
+          <span id="heroDownloadLabel">Download v1.0.7 for Windows (.exe) (138.1 MB)</span>
         </a>
         <a class="btn btn-secondary btn-lg" href="https://toji-code.github.io/free-gst-billing-pos-drive-backup-multi-device-sync/download/">All Features &amp; Screenshots</a>
         <a class="btn btn-secondary btn-lg" href="./privacy.html">Google OAuth Privacy Policy</a>
       </div>
 
       <div id="direct-downloads" style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem;margin-top:0.35rem;margin-bottom:2rem;">
-        <a id="quickWinBtn" href="#direct-downloads" data-download-platform="win" class="btn btn-secondary" style="font-size:0.82rem;padding:0.52rem 0.95rem;">Windows Setup (.exe)</a>
-        <a id="quickMacBtn" href="#direct-downloads" data-download-platform="mac" class="btn btn-secondary" style="font-size:0.82rem;padding:0.52rem 0.95rem;">macOS Universal (.dmg)</a>
-        <a id="quickLinuxBtn" href="#direct-downloads" data-download-platform="linux" class="btn btn-secondary" style="font-size:0.82rem;padding:0.52rem 0.95rem;">Linux (.AppImage)</a>
+        <a id="quickWinBtn" href="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync/releases/download/v1.0.7/BGS-BILLING-GST-SOFTWARE-Setup-1.0.7.exe" data-direct-url="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync/releases/download/v1.0.7/BGS-BILLING-GST-SOFTWARE-Setup-1.0.7.exe" data-download-platform="win" class="btn btn-secondary" style="font-size:0.82rem;padding:0.52rem 0.95rem;">Windows Setup (.exe) (138.1 MB)</a>
+        <a id="quickMacBtn" href="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync/releases/download/v1.0.7/BGS.Billing.GST.Software-1.0.7.dmg" data-direct-url="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync/releases/download/v1.0.7/BGS.Billing.GST.Software-1.0.7.dmg" data-download-platform="mac" class="btn btn-secondary" style="font-size:0.82rem;padding:0.52rem 0.95rem;">macOS Universal (.dmg) (157.0 MB)</a>
+        <a id="quickLinuxBtn" href="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync/releases/download/v1.0.7/BGS.Billing.GST.Software-1.0.7.AppImage" data-direct-url="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync/releases/download/v1.0.7/BGS.Billing.GST.Software-1.0.7.AppImage" data-download-platform="linux" class="btn btn-secondary" style="font-size:0.82rem;padding:0.52rem 0.95rem;">Linux (.AppImage) (155.2 MB)</a>
       </div>
     </section>
 
@@ -331,6 +331,30 @@
       var resolvedAssetsMap = null;
       var releasePromise = null;
 
+      var DIRECT_BASE = "https://github.com/" + REPO + "/releases/download/v1.0.7/";
+      var DIRECT_URLS = {
+        win: DIRECT_BASE + "BGS-BILLING-GST-SOFTWARE-Setup-1.0.7.exe",
+        mac: detected.isArm ? (DIRECT_BASE + "BGS.Billing.GST.Software-1.0.7-arm64.dmg") : (DIRECT_BASE + "BGS.Billing.GST.Software-1.0.7.dmg"),
+        linux: DIRECT_BASE + "BGS.Billing.GST.Software-1.0.7.AppImage"
+      };
+      DIRECT_URLS.auto = detected.os === "mac" ? DIRECT_URLS.mac : detected.os === "linux" ? DIRECT_URLS.linux : DIRECT_URLS.win;
+
+      var initHero = document.getElementById("heroPrimaryDownload");
+      var initNav = document.getElementById("navDownloadBtn");
+      var initMac = document.getElementById("quickMacBtn");
+      if (initHero) {
+        initHero.setAttribute("href", DIRECT_URLS.auto);
+        initHero.setAttribute("data-direct-url", DIRECT_URLS.auto);
+      }
+      if (initNav) {
+        initNav.setAttribute("href", DIRECT_URLS.auto);
+        initNav.setAttribute("data-direct-url", DIRECT_URLS.auto);
+      }
+      if (initMac) {
+        initMac.setAttribute("href", DIRECT_URLS.mac);
+        initMac.setAttribute("data-direct-url", DIRECT_URLS.mac);
+      }
+
       function loadPublishedRelease() {
         if (resolvedRelease && resolvedAssetsMap) {
           return Promise.resolve({ release: resolvedRelease, assetsMap: resolvedAssetsMap });
@@ -384,51 +408,28 @@
         return labelSpan ? labelSpan.textContent : btnEl.textContent;
       }
 
-      function triggerDirectInstallerDownload(platform, buttonEl) {
-        if (!buttonEl) return;
-        var origLabel = buttonEl.dataset.origLabel || getBtnLabel(buttonEl);
-        buttonEl.dataset.origLabel = origLabel;
-
-        var preResolved = resolvedAssetsMap && resolvedAssetsMap[platform];
-        var tagNow = (resolvedRelease && resolvedRelease.tag_name) || "v1.0.7";
-
-        if (preResolved && preResolved.browser_download_url) {
-          setBtnLabel(buttonEl, "Starting Download (" + tagNow + ")...");
-          var dl = document.createElement("a");
-          dl.href = preResolved.browser_download_url;
-          dl.setAttribute("download", preResolved.name || "");
-          dl.style.display = "none";
-          document.body.appendChild(dl);
-          dl.click();
-          document.body.removeChild(dl);
+      function startDirectDownload(url, buttonEl) {
+        if (!url) return;
+        if (buttonEl) {
+          var origLabel = buttonEl.dataset.origLabel || getBtnLabel(buttonEl);
+          buttonEl.dataset.origLabel = origLabel;
+          var relTag = (resolvedRelease && resolvedRelease.tag_name) || "v1.0.7";
+          setBtnLabel(buttonEl, "Starting Download (" + relTag + ")...");
           setTimeout(function () { setBtnLabel(buttonEl, "✓ Downloading..."); }, 450);
           setTimeout(function () { setBtnLabel(buttonEl, buttonEl.dataset.origLabel || origLabel); }, 3400);
-          return;
         }
+        window.location.assign(url);
+      }
 
-        setBtnLabel(buttonEl, "Finding Installer...");
-        loadPublishedRelease().then(function (result) {
-          var asset = result && result.assetsMap && result.assetsMap[platform];
-          var relTag = (result && result.release && result.release.tag_name) || "v1.0.7";
-          if (asset && asset.browser_download_url) {
-            buttonEl.setAttribute("href", asset.browser_download_url);
-            buttonEl.setAttribute("download", asset.name || "");
-            setBtnLabel(buttonEl, "Starting Download (" + relTag + ")...");
-            var dl = document.createElement("a");
-            dl.href = asset.browser_download_url;
-            dl.setAttribute("download", asset.name || "");
-            dl.style.display = "none";
-            document.body.appendChild(dl);
-            dl.click();
-            document.body.removeChild(dl);
-            setTimeout(function () { setBtnLabel(buttonEl, "✓ Downloading..."); }, 450);
-            setTimeout(function () { setBtnLabel(buttonEl, buttonEl.dataset.origLabel || origLabel); }, 3400);
-          } else {
-            setBtnLabel(buttonEl, "Opening Releases...");
-            window.open(RELEASES_FALLBACK, "_blank", "noopener,noreferrer");
-            setTimeout(function () { setBtnLabel(buttonEl, buttonEl.dataset.origLabel || origLabel); }, 2500);
-          }
-        });
+      function triggerDirectInstallerDownload(platform, buttonEl) {
+        if (!buttonEl) return;
+        var resolvedAsset = resolvedAssetsMap && resolvedAssetsMap[platform];
+        var targetUrl =
+          (resolvedAsset && resolvedAsset.browser_download_url) ||
+          buttonEl.getAttribute("data-direct-url") ||
+          DIRECT_URLS[platform] ||
+          buttonEl.getAttribute("href");
+        startDirectDownload(targetUrl, buttonEl);
       }
 
       document.querySelectorAll("[data-download-platform]").forEach(function (el) {
@@ -442,7 +443,7 @@
         var el = document.getElementById(btnId);
         if (!el || !asset) return;
         el.setAttribute("href", asset.browser_download_url);
-        el.setAttribute("download", asset.name || "");
+        el.setAttribute("data-direct-url", asset.browser_download_url);
         var mb = fmtBytes(asset.size);
         var nextText = mb ? (baseLabel + " (" + mb + ")") : baseLabel;
         el.textContent = nextText;
@@ -462,7 +463,7 @@
           var navBtn = document.getElementById("navDownloadBtn");
           if (heroBtn) {
             heroBtn.setAttribute("href", map.auto.browser_download_url);
-            heroBtn.setAttribute("download", map.auto.name || "");
+            heroBtn.setAttribute("data-direct-url", map.auto.browser_download_url);
             if (heroLabel) {
               var heroText = "Download " + (tag ? tag + " " : "") + "for " + detected.label + (map.auto.size ? " (" + fmtBytes(map.auto.size) + ")" : "");
               heroLabel.textContent = heroText;
@@ -471,7 +472,7 @@
           }
           if (navBtn) {
             navBtn.setAttribute("href", map.auto.browser_download_url);
-            navBtn.setAttribute("download", map.auto.name || "");
+            navBtn.setAttribute("data-direct-url", map.auto.browser_download_url);
           }
         }
       });

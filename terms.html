@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Terms of Service — BGS Billing Software</title>
+  <meta name="description" content="Terms of Service for BGS Billing Software covering MIT license rights, GST tax compliance responsibility, and data backup best practices." />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f8fafc, #070b14);
+      --card: light-dark(#ffffff, #0d1424);
+      --border: light-dark(rgba(15, 23, 42, 0.1), rgba(148, 163, 184, 0.16));
+      --text: light-dark(#0f172a, #f1f5f9);
+      --muted: light-dark(#475569, #94a3b8);
+      --accent: light-dark(#b91c1c, #f87171);
+      --code-bg: light-dark(#f1f5f9, #152038);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--code-bg); padding: 0.12rem 0.38rem; border-radius: 6px; font-size: 0.88em;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    .nav {
+      max-width: 920px; margin: 0 auto; padding: 0.9rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; color: var(--text); }
+    .brand img { width: 32px; height: 32px; object-fit: contain; }
+    .nav-links { display: flex; gap: 1.25rem; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); }
+    main { max-width: 920px; margin: 2.25rem auto; padding: 0 1.25rem; }
+    article {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+    }
+    h1 { margin: 0 0 0.4rem; font-size: clamp(1.65rem, 3vw, 2.2rem); letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+    h2 { margin: 1.85rem 0 0.65rem; font-size: 1.22rem; }
+    p, li { color: var(--text); font-size: 0.96rem; }
+    ul { padding-left: 1.3rem; }
+    li { margin-bottom: 0.5rem; }
+    footer {
+      max-width: 920px; margin: 0 auto 2.5rem; padding: 0 1.25rem;
+      color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="./">
+        <img src="./logo.png" alt="BGS Billing Software logo" />
+        <span>BGS Billing Software</span>
+      </a>
+      <div class="nav-links">
+        <a href="./">Portal Home</a>
+        <a href="https://toji-code.github.io/BGS-BILLING-GST-SOFTWARE/download/">Download</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <h1>Terms of Service</h1>
+      <div class="meta">
+        <strong>Effective Date:</strong> December 2026 &nbsp;•&nbsp;
+        <strong>Application:</strong> BGS Billing Software &nbsp;•&nbsp;
+        <strong>License:</strong> MIT Open Source
+      </div>
+
+      <h2>1. Acceptance &amp; MIT Open-Source License</h2>
+      <p>
+        <strong>BGS Billing Software</strong> is free and open-source software distributed under the
+        <a href="https://github.com/toji-code/BGS-BILLING-GST-SOFTWARE/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+        By downloading, installing, or using the Software, you agree to the license terms and these Terms of Service.
+      </p>
+
+      <h2>2. Statutory, Tax &amp; Accounting Compliance Responsibility</h2>
+      <p>
+        BGS Billing Software provides tools to assist with GST billing, HSN/SAC tax calculations, GSTR-1/2/3B/9 summaries, TDS/TCS reporting, E-Way Bill / E-Invoice JSON generation, and double-entry bookkeeping. However:
+      </p>
+      <ul>
+        <li>
+          You and your qualified Chartered Accountant or tax advisor remain solely responsible for reviewing tax slabs, HSN codes, account mappings, financial statements, and official returns prior to submission to government portals.
+        </li>
+        <li>
+          The software is provided as an accounting utility and does not constitute certified legal, tax, or auditing advice.
+        </li>
+      </ul>
+
+      <h2>3. Data Backups &amp; Credential Stewardship</h2>
+      <ul>
+        <li>
+          Because your company databases are stored locally on your hardware, you are responsible for configuring regular automated backups (local disk and/or encrypted Google Drive <code>.bgsbak</code> snapshots).
+        </li>
+        <li>
+          Always retain any custom backup passphrases, Owner passwords/PINs, and 2FA recovery keys securely; lost passphrases cannot be reset by the software authors.
+        </li>
+      </ul>
+
+      <h2>4. Third-Party Services &amp; APIs</h2>
+      <p>
+        Optional integrations—including Google Drive, Gmail APIs, WhatsApp Web pairing, or self-hosted Cloudflare Worker / GitHub Pages endpoints—are subject to each provider's respective terms and service limits.
+      </p>
+
+      <h2>5. Disclaimer of Warranty &amp; Limitation of Liability</h2>
+      <p>
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <span>BGS Billing Software • MIT Open Source</span>
+    <span><a href="./">Home</a> • <a href="./privacy.html">Privacy Policy</a></span>
+  </footer>
+</body>
+</html>

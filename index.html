@@ -3,156 +3,271 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
-  <title>BGS-BILLING-GST-SOFTWARE — Official Portal &amp; Developer Hub</title>
-  <meta name="description" content="Official home of BGS-BILLING-GST-SOFTWARE — Offline-First Cross-Platform GST Invoicing, Retail POS, Double-Entry Accounting &amp; Live D2C Online Store for Windows, macOS, and Linux." />
+  <meta name="color-scheme" content="dark" />
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("bgs-color-scheme") || "dark";
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').setAttribute("content", savedScheme);
+      }
+    } catch (e) {}
+  </script>
+  <title>BGS-BILLING-GST-SOFTWARE — 100% Free GST Billing, POS, Drive Backup &amp; Multi-Device Sync</title>
+  <meta name="description" content="Official Portal of BGS-BILLING-GST-SOFTWARE — 100% Free &amp; Open-Source (MIT) Offline-First GST Invoicing, Retail POS, Double-Entry Accounting, Encrypted Google Drive Backup &amp; Multi-Device Sync for Windows, macOS, and Linux." />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      color-scheme: light dark;
-      --bg: light-dark(#f8fafc, #070b14);
-      --card: light-dark(#ffffff, #0d1424);
-      --subtle: light-dark(#f1f5f9, #131c31);
-      --border: light-dark(rgba(15, 23, 42, 0.1), rgba(148, 163, 184, 0.16));
-      --text: light-dark(#0f172a, #f1f5f9);
-      --muted: light-dark(#475569, #94a3b8);
-      --accent: #b91c1c;
-      --accent-2: #4f46e5;
-      --gold: #d97706;
+      color-scheme: dark;
+      --bg: light-dark(#fafaf9, #06070b);
+      --bg-elevated: light-dark(#ffffff, #0d0f17);
+      --bg-glass: light-dark(rgba(255, 255, 255, 0.84), rgba(10, 12, 20, 0.80));
+      --bg-subtle: light-dark(#f5f5f4, #141724);
+      --border: light-dark(rgba(120, 113, 108, 0.16), rgba(245, 158, 11, 0.16));
+      --border-strong: light-dark(rgba(185, 28, 28, 0.35), rgba(217, 119, 6, 0.42));
+      --text: light-dark(#18181b, #f8fafc);
+      --text-muted: light-dark(#52525b, #94a3b8);
+      --accent: light-dark(#b91c1c, #dc2626);
+      --accent-soft: light-dark(rgba(185, 28, 28, 0.1), rgba(220, 38, 38, 0.18));
+      --gold: light-dark(#b45309, #f59e0b);
+      --gold-soft: light-dark(rgba(217, 119, 6, 0.12), rgba(245, 158, 11, 0.16));
+      --emerald: light-dark(#059669, #34d399);
+      --emerald-soft: light-dark(rgba(5, 150, 105, 0.12), rgba(52, 211, 153, 0.16));
+      --shadow-card: light-dark(0 12px 32px -12px rgba(15, 23, 42, 0.12), 0 20px 44px -16px rgba(0, 0, 0, 0.78));
+      --radius: 16px;
     }
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 75% 45% at 50% -10%, light-dark(rgba(185, 28, 28, 0.08), rgba(185, 28, 28, 0.16)), transparent 70%),
-        radial-gradient(ellipse 55% 40% at 85% 15%, light-dark(rgba(217, 119, 6, 0.08), rgba(79, 70, 229, 0.12)), transparent 65%);
+        radial-gradient(ellipse 80% 50% at 50% -10%, light-dark(rgba(185, 28, 28, 0.08), rgba(185, 28, 28, 0.24)), transparent 70%),
+        radial-gradient(ellipse 60% 42% at 85% 15%, light-dark(rgba(217, 119, 6, 0.08), rgba(217, 119, 6, 0.16)), transparent 65%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
-    header {
+    code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 1.25rem; }
+
+    /* Sticky Glass Navbar */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      background: light-dark(rgba(255,255,255,0.85), rgba(7,11,20,0.85));
-      backdrop-filter: blur(12px);
-      position: sticky; top: 0; z-index: 20;
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      min-height: 4.2rem; gap: 1rem; flex-wrap: wrap;
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-block-size: 4.25rem; }
+    .brand { display: flex; align-items: center; gap: 0.7rem; font-weight: 800; font-size: 1.02rem; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-icon { inline-size: 2.35rem; block-size: 2.35rem; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22)); flex-shrink: 0; }
+    .free-pill {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; padding: 0.2rem 0.55rem; border-radius: 999px;
+      background: var(--emerald-soft); color: var(--emerald); border: 1px solid light-dark(rgba(5, 150, 105, 0.28), rgba(52, 211, 153, 0.32));
     }
-    .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.05rem; }
-    .brand img { width: 36px; height: 36px; object-fit: contain; }
-    .nav-links { display: flex; align-items: center; gap: 1.25rem; font-size: 0.9rem; font-weight: 600; color: var(--muted); flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { font-size: 0.88rem; font-weight: 600; color: var(--text-muted); transition: color 0.15s ease; }
     .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .theme-btn {
+      inline-size: 2.35rem; block-size: 2.35rem; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-elevated); color: var(--text); display: grid; place-items: center; cursor: pointer;
+    }
+    .theme-icon-sun, .theme-icon-moon { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun { display: block; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-moon { display: block; }
+    @media (max-width: 900px) { .nav-links { display: none; } }
+
     .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.72rem 1.35rem; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
-      border: 1px solid transparent; transition: transform 0.15s ease, opacity 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.65rem 1.2rem; border-radius: 11px; font-weight: 700; font-size: 0.88rem;
+      border: 1px solid transparent; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary {
-      background: linear-gradient(135deg, #b91c1c, #991b1b);
-      color: #fff;
-      box-shadow: 0 10px 24px -10px rgba(185, 28, 28, 0.65);
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 55%, #b45309 100%);
+      color: #fff; border-color: rgba(251, 191, 36, 0.3);
+      box-shadow: 0 10px 26px -8px rgba(220, 38, 38, 0.58);
     }
-    .btn-secondary { background: var(--card); border-color: var(--border); color: var(--text); }
+    .btn-secondary { background: var(--bg-elevated); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--border-strong); background: var(--bg-subtle); }
+    .btn-lg { padding: 0.88rem 1.55rem; font-size: 0.96rem; border-radius: 13px; }
+
+    /* Hero */
     .hero { text-align: center; padding: 4.5rem 0 3.25rem; }
-    .hero-logo { width: 108px; height: 108px; object-fit: contain; margin-bottom: 1.25rem; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.22)); }
-    .pill {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-      background: light-dark(rgba(185, 28, 28, 0.09), rgba(185, 28, 28, 0.22));
-      color: light-dark(#991b1b, #fca5a5);
-      border: 1px solid light-dark(rgba(185, 28, 28, 0.2), rgba(248, 113, 113, 0.3));
-      margin-bottom: 1rem;
+    .hero-logo { inline-size: 5.75rem; block-size: 5.75rem; object-fit: contain; display: block; margin: 0 auto 1.25rem; filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.35)); }
+    .hero-eyebrow {
+      display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 0.95rem; border-radius: 999px; background: var(--accent-soft);
+      border: 1px solid var(--border-strong); color: var(--gold); font-size: 0.8rem; font-weight: 700; margin-bottom: 1.35rem;
     }
-    h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.14; max-width: 820px; margin: 0 auto 1rem; }
-    .sub { color: var(--muted); max-width: 680px; margin: 0 auto 2rem; font-size: 1.05rem; }
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 2.5rem 0 4rem; }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .hero h1 {
+      font-size: clamp(2rem, 4.3vw, 3.35rem); font-weight: 900; line-height: 1.12;
+      letter-spacing: -0.035em; max-inline-size: 900px; margin: 0 auto 1.15rem;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #f87171 0%, #f59e0b 52%, #fde68a 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-sub { font-size: clamp(1rem, 1.45vw, 1.14rem); color: var(--text-muted); max-inline-size: 740px; margin: 0 auto 2rem; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-bottom: 2.25rem; }
+
+    /* Trust Strip */
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem;
+      padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--bg-glass);
+      border: 1px solid var(--border); backdrop-filter: blur(12px); margin-bottom: 3rem;
+    }
+    @media (max-width: 820px) { .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .trust-strip { grid-template-columns: 1fr; } }
+    .trust-item { display: flex; align-items: center; gap: 0.55rem; font-size: 0.82rem; font-weight: 700; }
+    .trust-item svg { color: var(--gold); flex-shrink: 0; }
+
+    /* Bento Cards */
+    .section-head { text-align: center; max-inline-size: 680px; margin: 0 auto 2.25rem; }
+    .section-kicker { display: inline-block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 0.45rem; }
+    .section-head h2 { margin: 0 0 0.55rem; font-size: clamp(1.55rem, 3vw, 2.15rem); font-weight: 800; letter-spacing: -0.025em; }
+    .section-head p { margin: 0; color: var(--text-muted); font-size: 0.96rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 3.5rem; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 1.65rem;
+      background: var(--bg-glass); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.65rem; backdrop-filter: blur(12px); box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .card h2 { font-size: 1.1rem; font-weight: 800; margin: 0 0 0.5rem; }
-    .card p { font-size: 0.9rem; color: var(--muted); margin: 0 0 1rem; }
-    .card-link { font-size: 0.86rem; font-weight: 700; color: light-dark(#b91c1c, #f87171); }
-    footer {
-      border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted); font-size: 0.86rem;
-    }
-    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 1.25rem; font-weight: 600; }
-    .foot-links a:hover { color: var(--text); }
+    .card:hover { border-color: var(--border-strong); }
+    .card h3 { font-size: 1.08rem; font-weight: 800; margin: 0 0 0.5rem; }
+    .card p { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 1.15rem; }
+    .card-link { font-size: 0.86rem; font-weight: 700; color: var(--gold); }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer.site-footer { border-top: 1px solid var(--border); padding-block: 2.25rem; color: var(--text-muted); font-size: 0.85rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; font-weight: 600; }
+    .footer-links a:hover { color: var(--text); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
+  <header class="site-header">
+    <div class="container nav-inner">
       <a class="brand" href="./">
-        <img src="./logo.png" alt="BGS-BILLING-GST-SOFTWARE logo" />
+        <img class="brand-icon" src="./logo.png" alt="BGS-BILLING-GST-SOFTWARE logo" />
         <span>BGS-BILLING-GST-SOFTWARE</span>
+        <span class="free-pill">100% FREE</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="https://toji-code.github.io/BGS-BILLING-GST-SOFTWARE/download/">Download</a>
-        <a href="https://github.com/toji-code/BGS-BILLING-GST-SOFTWARE" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./terms.html">Terms of Service</a>
-      </nav>
+
+      <ul class="nav-links">
+        <li><a href="./">Portal Home</a></li>
+        <li><a href="https://toji-code.github.io/free-gst-billing-pos-drive-backup-multi-device-sync/download/">Download Free</a></li>
+        <li><a href="./privacy.html">Privacy Policy</a></li>
+        <li><a href="./terms.html">Terms of Service</a></li>
+        <li><a href="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Toggle color scheme">
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <a href="https://toji-code.github.io/free-gst-billing-pos-drive-backup-multi-device-sync/download/" class="btn btn-primary">Download Free</a>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
       <img class="hero-logo" src="./logo.png" alt="BGS-BILLING-GST-SOFTWARE emblem" />
-      <div><span class="pill">BGS-BILLING-GST-SOFTWARE • Official Portal &amp; MIT Open Source</span></div>
-      <h1>Offline-First GST Billing, Accounting, POS &amp; Online Store Suite</h1>
-      <p class="sub">
-        <strong>BGS-BILLING-GST-SOFTWARE</strong> is a cross-platform desktop application for Windows, macOS, and Linux combining local SQLite WAL performance, automated double-entry accounting, 56 GST &amp; financial reports, WhatsApp invoice dispatch, and optional Google Drive encrypted backups.
+      <div class="hero-eyebrow">
+        <span>100% Free &amp; Open-Source Software (MIT License)</span>
+        <span>•</span>
+        <span>Free Forever for Windows, macOS &amp; Linux</span>
+      </div>
+      <h1>
+        100% Free GST Billing, Retail POS, Drive Backup &amp;
+        <span class="hero-gradient">Multi-Device Sync Software.</span>
+      </h1>
+      <p class="hero-sub">
+        <strong>BGS-BILLING-GST-SOFTWARE</strong> delivers offline-first SQLite WAL accounting speed, complete Indian GST compliance (GSTR-1/2B/3B, E-Way Bill, E-Invoice), WhatsApp automation, LAN Multi-PC Sync, and AES-256 encrypted Google Drive backups—with zero subscriptions forever.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://toji-code.github.io/BGS-BILLING-GST-SOFTWARE/download/">Download BGS-BILLING-GST-SOFTWARE</a>
-        <a class="btn btn-secondary" href="https://github.com/toji-code/BGS-BILLING-GST-SOFTWARE/releases/latest" target="_blank" rel="noopener noreferrer">Latest GitHub Releases</a>
-        <a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
+        <a class="btn btn-primary btn-lg" href="https://toji-code.github.io/free-gst-billing-pos-drive-backup-multi-device-sync/download/">Download BGS-BILLING-GST-SOFTWARE Free</a>
+        <a class="btn btn-secondary btn-lg" href="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync/releases/latest" target="_blank" rel="noopener noreferrer">Latest GitHub Releases</a>
+        <a class="btn btn-secondary btn-lg" href="./privacy.html">Google OAuth Privacy Policy</a>
       </div>
     </section>
 
-    <section class="grid" aria-label="Key Portal Resources">
+    <div class="trust-strip">
+      <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 100% Free MIT License</span>
+      <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Offline SQLite WAL Engine</span>
+      <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Google Drive Encrypted Backup</span>
+      <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> LAN &amp; Multi-PC Real-Time Sync</span>
+    </div>
+
+    <div class="section-head">
+      <span class="section-kicker">Official Resources &amp; Compliance</span>
+      <h2>Everything Transparent &amp; Open Source</h2>
+      <p>Download native installers across desktop platforms or review our full Google OAuth API Limited Use privacy guarantees.</p>
+    </div>
+
+    <section class="grid" aria-label="Official Resources">
       <article class="card">
-        <h2>Desktop Showcase &amp; Installers</h2>
-        <p>Download native installers for Windows (.exe), macOS (.dmg Universal), and Linux (.AppImage / .deb), or install in one terminal command.</p>
-        <a class="card-link" href="https://toji-code.github.io/BGS-BILLING-GST-SOFTWARE/download/">Go to Download Page →</a>
+        <div>
+          <h3>Cross-Platform Installers</h3>
+          <p>Download the Windows NSIS Setup Wizard (.exe), macOS Universal (.dmg), or Linux (.AppImage / .deb), or install in one PowerShell or Bash command.</p>
+        </div>
+        <a class="card-link" href="https://toji-code.github.io/free-gst-billing-pos-drive-backup-multi-device-sync/download/">Open Download Page →</a>
       </article>
 
       <article class="card">
-        <h2>Google OAuth Data Transparency</h2>
-        <p>All accounting records live locally on your computer. Google Drive and Gmail scopes are strictly optional and operate directly between your device and Google.</p>
+        <div>
+          <h3>Google OAuth Data Transparency</h3>
+          <p>All ledgers remain locally on your computer. Optional <code>drive.file</code> and <code>gmail.send</code> scopes run directly between your device and Google with OS vault encryption.</p>
+        </div>
         <a class="card-link" href="./privacy.html">Read Privacy Policy →</a>
       </article>
 
       <article class="card">
-        <h2>Open-Source Licensing &amp; Terms</h2>
-        <p>Released under the permissive MIT License with source code, issue tracking, and automated multi-OS release builds hosted transparently on GitHub.</p>
+        <div>
+          <h3>MIT License &amp; Terms of Service</h3>
+          <p>Free forever for personal and commercial MSME use under the MIT License, with public source code and automated multi-OS release builds on GitHub.</p>
+        </div>
         <a class="card-link" href="./terms.html">Read Terms of Service →</a>
       </article>
     </section>
   </main>
 
-  <footer>
-    <div class="container foot-row">
-      <div><strong>BGS-BILLING-GST-SOFTWARE</strong> • Published by <a href="https://github.com/toji-code" target="_blank" rel="noopener noreferrer">toji-code</a></div>
-      <div class="foot-links">
-        <a href="https://toji-code.github.io/BGS-BILLING-GST-SOFTWARE/download/">Download App</a>
-        <a href="https://github.com/toji-code/BGS-BILLING-GST-SOFTWARE" target="_blank" rel="noopener noreferrer">Source Code</a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>BGS-BILLING-GST-SOFTWARE</strong> • 100% Free MIT Open-Source Software by <a href="https://github.com/toji-code" target="_blank" rel="noopener noreferrer">toji-code</a></div>
+      <div class="footer-links">
+        <a href="https://toji-code.github.io/free-gst-billing-pos-drive-backup-multi-device-sync/download/">Download</a>
+        <a href="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./terms.html">Terms of Service</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      var btn = document.getElementById("themeToggleBtn");
+      if (!btn || !meta) return;
+      btn.addEventListener("click", function () {
+        var next = meta.getAttribute("content") === "dark" ? "light" : "dark";
+        try { localStorage.setItem("bgs-color-scheme", next); } catch (e) {}
+        meta.setAttribute("content", next);
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -178,7 +178,7 @@
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           </svg>
         </button>
-        <a href="https://toji-code.github.io/free-gst-billing-pos-drive-backup-multi-device-sync/download/" class="btn btn-primary">Download Free</a>
+        <a id="navDownloadBtn" href="#direct-downloads" data-download-platform="auto" class="btn btn-primary">Download Free</a>
       </div>
     </div>
   </header>
@@ -199,9 +199,17 @@
         <strong>BGS-BILLING-GST-SOFTWARE</strong> delivers offline-first SQLite WAL accounting speed, complete Indian GST compliance (GSTR-1/2B/3B, E-Way Bill, E-Invoice), WhatsApp automation, LAN Multi-PC Sync, and AES-256 encrypted Google Drive backups—with zero subscriptions forever.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href="https://toji-code.github.io/free-gst-billing-pos-drive-backup-multi-device-sync/download/">Download BGS-BILLING-GST-SOFTWARE Free</a>
-        <a class="btn btn-secondary btn-lg" href="https://github.com/toji-code/free-gst-billing-pos-drive-backup-multi-device-sync/releases/latest" target="_blank" rel="noopener noreferrer">Latest GitHub Releases</a>
+        <a id="heroPrimaryDownload" href="#direct-downloads" data-download-platform="auto" class="btn btn-primary btn-lg">
+          <span id="heroDownloadLabel">Download BGS-BILLING-GST-SOFTWARE Free</span>
+        </a>
+        <a class="btn btn-secondary btn-lg" href="https://toji-code.github.io/free-gst-billing-pos-drive-backup-multi-device-sync/download/">All Features &amp; Screenshots</a>
         <a class="btn btn-secondary btn-lg" href="./privacy.html">Google OAuth Privacy Policy</a>
+      </div>
+
+      <div id="direct-downloads" style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem;margin-top:0.35rem;margin-bottom:2rem;">
+        <a id="quickWinBtn" href="#direct-downloads" data-download-platform="win" class="btn btn-secondary" style="font-size:0.82rem;padding:0.52rem 0.95rem;">Windows Setup (.exe)</a>
+        <a id="quickMacBtn" href="#direct-downloads" data-download-platform="mac" class="btn btn-secondary" style="font-size:0.82rem;padding:0.52rem 0.95rem;">macOS Universal (.dmg)</a>
+        <a id="quickLinuxBtn" href="#direct-downloads" data-download-platform="linux" class="btn btn-secondary" style="font-size:0.82rem;padding:0.52rem 0.95rem;">Linux (.AppImage)</a>
       </div>
     </section>
 
@@ -259,13 +267,213 @@
 
   <script>
     (function () {
+      var REPO = "toji-code/free-gst-billing-pos-drive-backup-multi-device-sync";
+      var API_RELEASES = "https://api.github.com/repos/" + REPO + "/releases?per_page=10";
+      var API_LATEST = "https://api.github.com/repos/" + REPO + "/releases/latest";
+      var RELEASES_FALLBACK = "https://github.com/" + REPO + "/releases/latest";
+
       var meta = document.querySelector('meta[name="color-scheme"]');
       var btn = document.getElementById("themeToggleBtn");
-      if (!btn || !meta) return;
-      btn.addEventListener("click", function () {
-        var next = meta.getAttribute("content") === "dark" ? "light" : "dark";
-        try { localStorage.setItem("bgs-color-scheme", next); } catch (e) {}
-        meta.setAttribute("content", next);
+      if (btn && meta) {
+        btn.addEventListener("click", function () {
+          var next = meta.getAttribute("content") === "dark" ? "light" : "dark";
+          try { localStorage.setItem("bgs-color-scheme", next); } catch (e) {}
+          meta.setAttribute("content", next);
+        });
+      }
+
+      function detectVisitorOS() {
+        var ua = (navigator.userAgent || "").toLowerCase();
+        var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "").toLowerCase();
+        var isArm = ua.indexOf("arm") !== -1 || ua.indexOf("aarch64") !== -1;
+        if (plat.indexOf("mac") !== -1 || ua.indexOf("mac os") !== -1) {
+          return { os: "mac", label: "macOS (.dmg)", isArm: isArm };
+        }
+        if (plat.indexOf("linux") !== -1 || ua.indexOf("linux") !== -1) {
+          return { os: "linux", label: "Linux (.AppImage)", isArm: isArm };
+        }
+        return { os: "win", label: "Windows (.exe)", isArm: isArm };
+      }
+
+      var detected = detectVisitorOS();
+      var heroLabel = document.getElementById("heroDownloadLabel");
+      if (heroLabel) {
+        heroLabel.textContent = "Download for " + detected.label;
+      }
+
+      function fmtBytes(bytes) {
+        if (!bytes || bytes <= 0) return "";
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      function pickAsset(assets, regex, fallbackRegex) {
+        var clean = assets.filter(function (a) {
+          return a && a.browser_download_url && !/\.blockmap$/i.test(a.name || "");
+        });
+        var found = clean.find(function (a) { return regex.test(a.name); });
+        if (!found && fallbackRegex) {
+          found = clean.find(function (a) { return fallbackRegex.test(a.name); });
+        }
+        return found || null;
+      }
+
+      function resolvePlatformAssets(assets) {
+        var winSetup = pickAsset(assets, /setup.*\.exe$/i, /^(?!.*portable).*\.exe$/i) || pickAsset(assets, /\.exe$/i);
+        var macArm = pickAsset(assets, /(arm64|aarch64|universal).*\.dmg$/i, /\.dmg$/i);
+        var macIntel = pickAsset(assets, /(x64|x86_64|universal).*\.dmg$/i, /\.dmg$/i);
+        var macAsset = detected.isArm ? (macArm || macIntel) : (macIntel || macArm);
+        var linuxAsset = pickAsset(assets, /\.AppImage$/i, /\.deb$/i);
+        var autoAsset = detected.os === "mac" ? macAsset : detected.os === "linux" ? linuxAsset : winSetup;
+        return { win: winSetup, mac: macAsset, linux: linuxAsset, auto: autoAsset };
+      }
+
+      var resolvedRelease = null;
+      var resolvedAssetsMap = null;
+      var releasePromise = null;
+
+      function loadPublishedRelease() {
+        if (resolvedRelease && resolvedAssetsMap) {
+          return Promise.resolve({ release: resolvedRelease, assetsMap: resolvedAssetsMap });
+        }
+        if (releasePromise) return releasePromise;
+
+        releasePromise = fetch(API_RELEASES, { headers: { Accept: "application/vnd.github+json" } })
+          .then(function (r) {
+            if (!r.ok) throw new Error("Releases HTTP " + r.status);
+            return r.json();
+          })
+          .then(function (list) {
+            if (Array.isArray(list)) {
+              var withBinaries = list.find(function (rel) {
+                if (!rel || rel.draft || !Array.isArray(rel.assets) || rel.assets.length === 0) return false;
+                return rel.assets.some(function (a) {
+                  return /\.(exe|dmg|AppImage|deb)$/i.test(a.name || "") && !/\.blockmap$/i.test(a.name || "");
+                });
+              });
+              if (withBinaries) return withBinaries;
+            }
+            return fetch(API_LATEST, { headers: { Accept: "application/vnd.github+json" } }).then(function (r2) {
+              return r2.ok ? r2.json() : null;
+            });
+          })
+          .then(function (rel) {
+            if (!rel || !Array.isArray(rel.assets) || rel.assets.length === 0) return null;
+            resolvedRelease = rel;
+            resolvedAssetsMap = resolvePlatformAssets(rel.assets);
+            return { release: resolvedRelease, assetsMap: resolvedAssetsMap };
+          })
+          .catch(function () {
+            releasePromise = null;
+            return null;
+          });
+
+        return releasePromise;
+      }
+
+      function setBtnLabel(btnEl, text) {
+        var labelSpan = btnEl.querySelector("#heroDownloadLabel");
+        if (labelSpan) {
+          labelSpan.textContent = text;
+        } else {
+          btnEl.textContent = text;
+        }
+      }
+
+      function getBtnLabel(btnEl) {
+        var labelSpan = btnEl.querySelector("#heroDownloadLabel");
+        return labelSpan ? labelSpan.textContent : btnEl.textContent;
+      }
+
+      function triggerDirectInstallerDownload(platform, buttonEl) {
+        if (!buttonEl) return;
+        var origLabel = buttonEl.dataset.origLabel || getBtnLabel(buttonEl);
+        buttonEl.dataset.origLabel = origLabel;
+
+        var preResolved = resolvedAssetsMap && resolvedAssetsMap[platform];
+        var tagNow = (resolvedRelease && resolvedRelease.tag_name) || "v1.0.7";
+
+        if (preResolved && preResolved.browser_download_url) {
+          setBtnLabel(buttonEl, "Starting Download (" + tagNow + ")...");
+          var dl = document.createElement("a");
+          dl.href = preResolved.browser_download_url;
+          dl.setAttribute("download", preResolved.name || "");
+          dl.style.display = "none";
+          document.body.appendChild(dl);
+          dl.click();
+          document.body.removeChild(dl);
+          setTimeout(function () { setBtnLabel(buttonEl, "✓ Downloading..."); }, 450);
+          setTimeout(function () { setBtnLabel(buttonEl, buttonEl.dataset.origLabel || origLabel); }, 3400);
+          return;
+        }
+
+        setBtnLabel(buttonEl, "Finding Installer...");
+        loadPublishedRelease().then(function (result) {
+          var asset = result && result.assetsMap && result.assetsMap[platform];
+          var relTag = (result && result.release && result.release.tag_name) || "v1.0.7";
+          if (asset && asset.browser_download_url) {
+            buttonEl.setAttribute("href", asset.browser_download_url);
+            buttonEl.setAttribute("download", asset.name || "");
+            setBtnLabel(buttonEl, "Starting Download (" + relTag + ")...");
+            var dl = document.createElement("a");
+            dl.href = asset.browser_download_url;
+            dl.setAttribute("download", asset.name || "");
+            dl.style.display = "none";
+            document.body.appendChild(dl);
+            dl.click();
+            document.body.removeChild(dl);
+            setTimeout(function () { setBtnLabel(buttonEl, "✓ Downloading..."); }, 450);
+            setTimeout(function () { setBtnLabel(buttonEl, buttonEl.dataset.origLabel || origLabel); }, 3400);
+          } else {
+            setBtnLabel(buttonEl, "Opening Releases...");
+            window.open(RELEASES_FALLBACK, "_blank", "noopener,noreferrer");
+            setTimeout(function () { setBtnLabel(buttonEl, buttonEl.dataset.origLabel || origLabel); }, 2500);
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-download-platform]").forEach(function (el) {
+        el.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          triggerDirectInstallerDownload(el.getAttribute("data-download-platform") || "auto", el);
+        });
+      });
+
+      function bindQuickAsset(btnId, asset, baseLabel) {
+        var el = document.getElementById(btnId);
+        if (!el || !asset) return;
+        el.setAttribute("href", asset.browser_download_url);
+        el.setAttribute("download", asset.name || "");
+        var mb = fmtBytes(asset.size);
+        var nextText = mb ? (baseLabel + " (" + mb + ")") : baseLabel;
+        el.textContent = nextText;
+        el.dataset.origLabel = nextText;
+      }
+
+      loadPublishedRelease().then(function (result) {
+        if (!result || !result.assetsMap) return;
+        var map = result.assetsMap;
+        var tag = (result.release && result.release.tag_name) || "";
+        bindQuickAsset("quickWinBtn", map.win, "Windows Setup (.exe)");
+        bindQuickAsset("quickMacBtn", map.mac, "macOS Universal (.dmg)");
+        bindQuickAsset("quickLinuxBtn", map.linux, "Linux (.AppImage)");
+
+        if (map.auto && map.auto.browser_download_url) {
+          var heroBtn = document.getElementById("heroPrimaryDownload");
+          var navBtn = document.getElementById("navDownloadBtn");
+          if (heroBtn) {
+            heroBtn.setAttribute("href", map.auto.browser_download_url);
+            heroBtn.setAttribute("download", map.auto.name || "");
+            if (heroLabel) {
+              var heroText = "Download " + (tag ? tag + " " : "") + "for " + detected.label + (map.auto.size ? " (" + fmtBytes(map.auto.size) + ")" : "");
+              heroLabel.textContent = heroText;
+              heroBtn.dataset.origLabel = heroText;
+            }
+          }
+          if (navBtn) {
+            navBtn.setAttribute("href", map.auto.browser_download_url);
+            navBtn.setAttribute("download", map.auto.name || "");
+          }
+        }
       });
     })();
   </script>
